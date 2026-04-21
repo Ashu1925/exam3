@@ -1,0 +1,72 @@
+4. Man in the middle attack
+Steps:
+Change “Attached to” setting of VM to Bridged Adapter
+In kali terminal: sudo bettercap
+Help
+Net.probe on
+Help
+Events.stream off
+Set net.sniff verbose true
+Events.stream on
+Net.sniff on
+Open browser in windows>vulnweb> 2nd link> signup> username and password : test
+Back to kali
+ctrl +shift+f
+Enter “test”
+Net.sniff off
+
+
+
+
+
+Juice shop
+
+sudo docker pull bkimminich/juice-shop
+sudo docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+http://localhost:3000
+
+
+
+
+
+11. Information gathering from search engines about a target entity using
+theHarvester
+theHarvester -d example.com -l 100 -b all
+
+- -d example.com → Target domain.
+- -l 100 → Limit results to 100.
+- -b all → Tells the Harvester to query all supported sources (search engines, APIs,
+certificate databases, etc.)
+
+
+
+12. Implementation of IT Audit using lynis
+sudo apt install lynis
+sudo lynis
+lynis audit system
+
+
+
+
+14. Implementation of vulnerability assessment using nikto
+sudo systemctl enable docker --now
+sudo docker pull vulnerables/web-dvwa
+sudo docker run -d -p 8080:80 vulnerables/web-dvwa
+Then in browser type http://localhost:8080
+On the login page:
+Username: admin
+Password: password
+
+nikto -h http://localhost:8080/setup.php
+
+
+5. Implementation of MITM attack using bettercap
+Installing bettercap
+Commands: sudo apt update
+sudo apt install -y bettercap
+sudo bettercap
+net.probe on
+events.stream off
+set net.sniff.verbose true -> gives detailed op
+events.stream on
+net.sniff on
